@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Localink - Premium Home Services</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <script src="https://kit.fontawesome.com/f75e97ac39.js" crossorigin="anonymous"></script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="Home-Page.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="logo">
+      <img src="https://www.convosight.com/images/case-studies/urban-company/symbol.png" alt="Localink Logo">
+      <span>Localink</span>
+    </div>
+    <div class="nav-links">
+      <a href="blog.html">Blog</a>
+      <a href="professional.html">Register as Professional</a>
+      <a href="#" id="loginBtn" onclick="toggleAuthModal()">Login / Sign Up</a>
+      <span id="userGreeting" style="display:none; color: var(--primary);">Hello, User</span>
+      <a href="#" id="logoutBtn" style="display:none; color: var(--primary); margin-left:10px"
+        onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero">
+    <div class="hero-content">
+      <h1>Home services, on demand.</h1>
+      <p>Quality services at your doorstep</p>
+
+      <!-- Location & Search -->
+      <div class="search-container">
+        <button id="locationBtn" onclick="toggleLocationModal()">
+          <i class="fas fa-map-marker-alt"></i> <span id="locationText">Select Location</span>
+        </button>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="serviceSearch" placeholder="Search for services (e.g., Plumber)">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Section -->
+  <section id="categories">
+    <h2>Explore Categories</h2>
+    <div class="category-grid">
+      <div class="category-card" onclick="location.href='productPage.html'">
+        <img src="https://cdn-icons-png.flaticon.com/512/1858/1858270.png" alt="Salon">
+        <p>Salon for Women</p>
+      </div>
+      <div class="category-card">
+        <img src="https://www.kics.edu.pk/kics_pms/photos/Javeriakhan3645jpg" alt="Skin">
+        <p>Hair, Skin & Nails</p>
+      </div>
+      <div class="category-card">
+        <img src="https://selfpause.com/wp-content/uploads/2019/12/74908148_415320612741428_3003650761021194240_n.png"
+          alt="Therapy">
+        <p>Women's Therapies</p>
+      </div>
+      <div class="category-card">
+        <img
+          src="data:image/png;base64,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"
+          alt="Salon Men">
+        <p>Salon for Men</p>
+      </div>
+      <div class="category-card">
+        <img
+          src="https://res.cloudinary.com/urbanclap/image/upload/t_high_res_template,q_auto:low,f_auto,w_64,dpr_1,fl_progressive:steep,q_auto/images/growth/home-screen/1627046567521-82da16.jpeg"
+          alt="Therapy Men">
+        <p>Men's Therapies</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot-container">
+    <div id="chatbot-header" onclick="toggleChat()">
+      <span><i class="fas fa-robot"></i> Ask Localink AI</span>
+      <i class="fas fa-chevron-up" id="chat-toggle-icon"></i>
+    </div>
+    <div id="chatbot-body">
+      <div id="chat-messages">
+        <div class="message bot-message">Hi! I'm Localink AI. How can I help you find a service today?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleAuthModal()">&times;</span>
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" required placeholder="Enter your password">
+        </div>
+        <!-- Name field only for Signup -->
+        <div class="input-group" id="nameField" style="display:none;">
+          <label>Name</label>
+          <input type="text" id="name" placeholder="Enter your name">
+        </div>
+
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Login</button>
+      </form>
+      <p id="toggleAuthText">Don't have an account? <a href="#" onclick="switchAuthMode()">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- Location Modal -->
+  <div id="locationModal" class="modal">
+    <div class="modal-content large-modal">
+      <span class="close" onclick="toggleLocationModal()">&times;</span>
+      <h2>Select Location</h2>
+      <div class="location-options">
+        <button class="btn-secondary" onclick="useCurrentLocation()">
+          <i class="fas fa-crosshairs"></i> Use Current Location
+        </button>
+      </div>
+      <div id="map"></div>
+      <div id="selectedLocationDisplay">No location selected</div>
+      <button class="btn-primary confirm-loc" onclick="confirmLocation()">Confirm Location</button>
+    </div>
+  </div>
+
+  <!-- New Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
